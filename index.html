@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auriga Labs — 星をつなぐように、創作をつなぐ。</title>
+    <meta name="description" content="Auriga Labs は、ブラウザで動くクリエイティブツール群を開発するプロジェクトです。動画編集の Auriga Studio、音楽制作の Auriga Sound ほか、御者座の星々のように寄り添うアプリを紡ぎます。">
+
+    <!-- OGP / SNS カード -->
+    <meta property="og:title" content="Auriga Labs">
+    <meta property="og:description" content="星をつなぐように、創作をつなぐ。ブラウザで動くクリエイティブツール群。">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ja_JP">
+    <meta property="og:url" content="https://auriga.studio/">
+    <link rel="canonical" href="https://auriga.studio/">
+
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<!-- 満天の星（canvas・最背面に固定） -->
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<!-- ===== ナビゲーション ===== -->
+<header class="nav">
+    <a class="nav__brand" href="#top" aria-label="Auriga Labs トップへ">
+        <svg class="nav__mark" viewBox="0 0 680 680" aria-hidden="true">
+            <polygon points="340,160 520,290 455,500 225,500 160,290"
+                fill="none" stroke="currentColor" stroke-width="48" stroke-linejoin="round"/>
+            <circle cx="340" cy="160" r="52" fill="#FFD93B"/>
+        </svg>
+        <span>Auriga <b>Labs</b></span>
+    </a>
+    <nav class="nav__links" aria-label="サイト内リンク">
+        <a href="#products">プロダクト</a>
+        <a href="#story">ブランド</a>
+        <a href="#principles">らしさ</a>
+        <a href="https://docs.auriga.studio" target="_blank" rel="noopener">ドキュメント</a>
+        <a class="nav__gh" href="https://github.com/auriga-labs" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+</header>
+
+<main id="top">
+
+    <!-- ===== ヒーロー ===== -->
+    <section class="hero">
+        <div class="hero__copy">
+            <p class="hero__eyebrow">AURIGA LABS</p>
+            <h1 class="hero__title">星をつなぐように、<br>創作をつなぐ。</h1>
+            <p class="hero__lead">
+                Auriga Labs は、ブラウザで動くクリエイティブツール群をつくっています。
+                動画編集の <b>Auriga Studio</b>、音楽制作の <b>Auriga Sound</b>——
+                インストール不要で、開いたその瞬間から創作がはじまります。
+            </p>
+            <div class="hero__cta">
+                <a class="btn btn--primary" href="#products">プロダクトを見る</a>
+                <a class="btn btn--ghost" href="https://github.com/auriga-labs" target="_blank" rel="noopener">GitHub で開発を見る</a>
+            </div>
+        </div>
+
+        <!-- 御者座 — 各星がプロダクトに対応（ホバーでカードと連動） -->
+        <div class="hero__sky">
+            <svg class="constellation" viewBox="0 0 680 680" role="img" aria-labelledby="constTitle constDesc">
+                <title id="constTitle">御者座の星図</title>
+                <desc id="constDesc">五角形の各星が Auriga Labs のプロダクトを表す。カペラは Auriga Studio。</desc>
+
+                <!-- 星座線（読み込み時に一筆書きで描画される） -->
+                <g class="const-lines" fill="none" stroke="#A78BDB" stroke-width="2.5" stroke-linecap="round">
+                    <path pathLength="1" d="M360 180 L160 300 L120 470 L300 560 L560 500 Z"/>
+                    <path pathLength="1" class="const-lines__kids" d="M360 180 L430 100 L490 125"/>
+                </g>
+
+                <!-- Capella (α) → Auriga Studio -->
+                <a href="#p-studio" class="star" data-product="p-studio" aria-label="Auriga Studio — 統合型動画編集">
+                    <circle class="star__halo" cx="360" cy="180" r="42" fill="#FFE566" opacity="0.16"/>
+                    <circle class="star__mid"  cx="360" cy="180" r="24" fill="#FFE566" opacity="0.55"/>
+                    <circle class="star__core" cx="360" cy="180" r="13" fill="#FFD93B"/>
+                    <text class="star__label" x="360" y="140" text-anchor="middle">Studio</text>
+                </a>
+
+                <!-- β → Auriga Assets -->
+                <a href="#p-assets" class="star" data-product="p-assets" aria-label="Auriga Assets — 素材ライブラリ（構想中）">
+                    <circle class="star__halo" cx="160" cy="300" r="30" fill="#FFB347" opacity="0.2"/>
+                    <circle class="star__mid"  cx="160" cy="300" r="16" fill="#FFB347" opacity="0.7"/>
+                    <circle class="star__core" cx="160" cy="300" r="9"  fill="#FF9F2E"/>
+                    <text class="star__label" x="118" y="290" text-anchor="end">Assets</text>
+                </a>
+
+                <!-- θ → Auriga Tools -->
+                <a href="#p-tools" class="star" data-product="p-tools" aria-label="Auriga Tools — クリエイター向けユーティリティ（構想中）">
+                    <circle class="star__halo" cx="120" cy="470" r="28" fill="#7EC8E3" opacity="0.25"/>
+                    <circle class="star__mid"  cx="120" cy="470" r="14" fill="#7EC8E3" opacity="0.7"/>
+                    <circle class="star__core" cx="120" cy="470" r="8"  fill="#4FB3D9"/>
+                    <text class="star__label" x="82" y="480" text-anchor="end">Tools</text>
+                </a>
+
+                <!-- ι → Auriga Sound（Sound の実アクセント紫） -->
+                <a href="#p-sound" class="star" data-product="p-sound" aria-label="Auriga Sound — 音楽制作 DAW">
+                    <circle class="star__halo" cx="300" cy="560" r="32" fill="#B8A9F7" opacity="0.25"/>
+                    <circle class="star__mid"  cx="300" cy="560" r="16" fill="#B8A9F7" opacity="0.7"/>
+                    <circle class="star__core" cx="300" cy="560" r="10" fill="#8F7BFF"/>
+                    <text class="star__label" x="300" y="612" text-anchor="middle">Sound</text>
+                </a>
+
+                <!-- ε → Auriga Paint -->
+                <a href="#p-paint" class="star" data-product="p-paint" aria-label="Auriga Paint — ペイント・イラスト（構想中）">
+                    <circle class="star__halo" cx="560" cy="500" r="30" fill="#FF8FAB" opacity="0.2"/>
+                    <circle class="star__mid"  cx="560" cy="500" r="16" fill="#FF8FAB" opacity="0.7"/>
+                    <circle class="star__core" cx="560" cy="500" r="9"  fill="#FF6B93"/>
+                    <text class="star__label" x="600" y="510" text-anchor="start">Paint</text>
+                </a>
+
+                <!-- 小ヤギ ζ → Auriga Cloud -->
+                <a href="#p-cloud" class="star star--kid" data-product="p-cloud" aria-label="Auriga Cloud — クラウドストレージ（準備中）">
+                    <circle class="star__halo" cx="430" cy="100" r="20" fill="#7EC8E3" opacity="0.25"/>
+                    <circle class="star__mid"  cx="430" cy="100" r="10" fill="#7EC8E3" opacity="0.7"/>
+                    <circle class="star__core" cx="430" cy="100" r="5"  fill="#4FB3D9"/>
+                    <text class="star__label" x="430" y="72" text-anchor="middle">Cloud</text>
+                </a>
+
+                <!-- 小ヤギ η → ドキュメント -->
+                <a href="https://docs.auriga.studio" target="_blank" rel="noopener" class="star star--kid" aria-label="ドキュメントサイト（外部リンク）">
+                    <circle class="star__halo" cx="490" cy="125" r="20" fill="#B8A9F7" opacity="0.25"/>
+                    <circle class="star__mid"  cx="490" cy="125" r="10" fill="#B8A9F7" opacity="0.7"/>
+                    <circle class="star__core" cx="490" cy="125" r="5"  fill="#9579F0"/>
+                    <text class="star__label" x="522" y="118" text-anchor="start">Docs</text>
+                </a>
+            </svg>
+            <p class="hero__skyNote">御者座 — 星にふれると、プロダクトが灯ります</p>
+        </div>
+    </section>
+
+    <!-- ===== プロダクト ===== -->
+    <section id="products" class="section">
+        <p class="section__eyebrow">PRODUCTS</p>
+        <h2 class="section__title">五つの星、ひとつの星座。</h2>
+        <p class="section__lead">
+            それぞれ独立して使えるアプリでありながら、同じ思想・同じ操作感・同じ雲（Auriga Cloud）でつながる姉妹アプリ群です。
+        </p>
+
+        <div class="cards">
+            <article class="card reveal" id="p-studio" style="--pc:#FFD93B">
+                <div class="card__head">
+                    <span class="card__star" aria-hidden="true"></span>
+                    <h3 class="card__name">Auriga Studio</h3>
+                    <span class="badge badge--live">開発中・動作可</span>
+                </div>
+                <p class="card__sub">統合型動画編集</p>
+                <p class="card__desc">
+                    YMM4・DaVinci Resolve・Premiere Pro のあいだを橋渡しする動画編集ソフト。
+                    .ymmp プロジェクトの読み込み、マルチレイヤー合成、キーフレーム、
+                    4 つの UI テーマ切替に対応。
+                </p>
+                <div class="card__links">
+                    <a href="https://app.auriga.studio" target="_blank" rel="noopener">アプリを開く</a>
+                    <a href="https://docs.auriga.studio" target="_blank" rel="noopener">ドキュメント</a>
+                </div>
+            </article>
+
+            <article class="card reveal" id="p-sound" style="--pc:#8F7BFF">
+                <div class="card__head">
+                    <span class="card__star" aria-hidden="true"></span>
+                    <h3 class="card__name">Auriga Sound</h3>
+                    <span class="badge badge--live">開発中・動作可</span>
+                </div>
+                <p class="card__sub">音楽制作（DAW）</p>
+                <p class="card__desc">
+                    ブラウザで動くデジタル・オーディオ・ワークステーション。
+                    オーディオ / MIDI のマルチトラック編集、ピアノロール、ミキサー、
+                    WAV 書き出し。FL Studio / Ableton / Cubase のテーマを収録。
+                </p>
+                <div class="card__links">
+                    <a href="https://sound.auriga.studio" target="_blank" rel="noopener">アプリを開く</a>
+                    <a href="https://github.com/auriga-labs" target="_blank" rel="noopener">GitHub</a>
+                </div>
+            </article>
+
+            <article class="card reveal" id="p-paint" style="--pc:#FF6B93">
+                <div class="card__head">
+                    <span class="card__star" aria-hidden="true"></span>
+                    <h3 class="card__name">Auriga Paint</h3>
+                    <span class="badge badge--plan">構想中</span>
+                </div>
+                <p class="card__sub">ペイント・イラスト</p>
+                <p class="card__desc">
+                    サムネイルも立ち絵も、ブラウザで描けるように。
+                    Studio・Sound と同じ操作感で使えるペイントツールを構想しています。
+                </p>
+            </article>
+
+            <article class="card reveal" id="p-tools" style="--pc:#4FB3D9">
+                <div class="card__head">
+                    <span class="card__star" aria-hidden="true"></span>
+                    <h3 class="card__name">Auriga Tools</h3>
+                    <span class="badge badge--plan">構想中</span>
+                </div>
+                <p class="card__sub">クリエイター向けユーティリティ</p>
+                <p class="card__desc">
+                    形式変換や一括処理など、創作のまわりにある「ちょっとした面倒」を
+                    さっと片づける小さな道具箱を構想しています。
+                </p>
+            </article>
+
+            <article class="card reveal" id="p-assets" style="--pc:#FF9F2E">
+                <div class="card__head">
+                    <span class="card__star" aria-hidden="true"></span>
+                    <h3 class="card__name">Auriga Assets</h3>
+                    <span class="badge badge--plan">構想中</span>
+                </div>
+                <p class="card__sub">素材ライブラリ</p>
+                <p class="card__desc">
+                    フォント・効果音・テンプレートなどの素材を、
+                    各アプリからそのまま呼び出せるライブラリを構想しています。
+                </p>
+            </article>
+
+            <article class="card reveal" id="p-cloud" style="--pc:#7EC8E3">
+                <div class="card__head">
+                    <span class="card__star" aria-hidden="true"></span>
+                    <h3 class="card__name">Auriga Cloud</h3>
+                    <span class="badge badge--soon">準備中</span>
+                </div>
+                <p class="card__sub">クラウドストレージ（無料 15 GB）</p>
+                <p class="card__desc">
+                    カペラに寄り添う小ヤギ座のように、すべてのアプリへ寄り添うクラウド。
+                    プロジェクトと素材をアプリ間で共有できるストレージを準備しています。
+                </p>
+            </article>
+        </div>
+    </section>
+
+    <!-- ===== ブランドストーリー ===== -->
+    <section id="story" class="section story">
+        <div class="story__inner reveal">
+            <p class="section__eyebrow">BRAND STORY</p>
+            <h2 class="section__title">なぜ、御者座なのか。</h2>
+            <p>
+                冬の夜空にひときわ明るく輝く一等星カペラ。
+                御者座（Auriga）は、そのカペラを頂点とした五角形の星座です。
+                ひとつひとつの星は離れていても、線でつなぐと、ひとつの姿が浮かびあがる——
+                私たちのアプリも同じかたちを目指しています。
+            </p>
+            <p>
+                御者（Auriga）とは、手綱を握り、行き先を決める人のこと。
+                高価な機材や複雑なインストールに手綱を渡すのではなく、
+                <b>創作の手綱を、つくる人の手に返すこと。</b>
+                それが Auriga Labs の出発点です。
+            </p>
+        </div>
+    </section>
+
+    <!-- ===== らしさ（プリンシプル） ===== -->
+    <section id="principles" class="section">
+        <p class="section__eyebrow">PRINCIPLES</p>
+        <h2 class="section__title">Auriga らしさ。</h2>
+
+        <div class="principles">
+            <div class="principle reveal">
+                <span class="principle__icon" aria-hidden="true">✦</span>
+                <h3>開いた瞬間、はじまる</h3>
+                <p>インストール不要。ブラウザで開くだけで創作がはじまります。デスクトップには Electron 版も。</p>
+            </div>
+            <div class="principle reveal">
+                <span class="principle__icon" aria-hidden="true">✦</span>
+                <h3>慣れた道具のふるまいを、そのままに</h3>
+                <p>YMM4・DaVinci・Premiere、FL Studio・Ableton・Cubase。使い慣れた UI をテーマとして再現し、乗り換えの段差をなくします。</p>
+            </div>
+            <div class="principle reveal">
+                <span class="principle__icon" aria-hidden="true">✦</span>
+                <h3>軽く、静かに、速く</h3>
+                <p>フレームワークに頼らない、素の JavaScript。起動は一瞬、動作は軽量。古めのマシンでも星は輝きます。</p>
+            </div>
+            <div class="principle reveal">
+                <span class="principle__icon" aria-hidden="true">✦</span>
+                <h3>ひとつの空の下で</h3>
+                <p>Auriga Cloud（準備中）が、動画・音楽・イラストのプロジェクトをアプリ間で紡ぎます。どこで作っても、同じ空。</p>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<!-- ===== フッター ===== -->
+<footer class="footer">
+    <div class="footer__inner">
+        <div class="footer__brand">
+            <svg class="nav__mark" viewBox="0 0 680 680" aria-hidden="true">
+                <polygon points="340,160 520,290 455,500 225,500 160,290"
+                    fill="none" stroke="currentColor" stroke-width="48" stroke-linejoin="round"/>
+                <circle cx="340" cy="160" r="52" fill="#FFD93B"/>
+            </svg>
+            <div>
+                <p class="footer__name">Auriga Labs</p>
+                <p class="footer__tag">星をつなぐように、創作をつなぐ。</p>
+            </div>
+        </div>
+        <nav class="footer__col" aria-label="プロダクト">
+            <h4>プロダクト</h4>
+            <a href="#p-studio">Auriga Studio</a>
+            <a href="#p-sound">Auriga Sound</a>
+            <a href="#p-paint">Auriga Paint</a>
+            <a href="#p-tools">Auriga Tools</a>
+            <a href="#p-assets">Auriga Assets</a>
+            <a href="#p-cloud">Auriga Cloud</a>
+        </nav>
+        <nav class="footer__col" aria-label="リソース">
+            <h4>リソース</h4>
+            <a href="https://docs.auriga.studio" target="_blank" rel="noopener">ドキュメント</a>
+            <a href="https://docs.auriga.studio/blog" target="_blank" rel="noopener">開発ブログ</a>
+            <a href="https://github.com/auriga-labs" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://github.com/auriga-labs/auriga-labs/discussions" target="_blank" rel="noopener">Discussions</a>
+        </nav>
+    </div>
+    <p class="footer__copy">© <span id="year">2026</span> Auriga Labs</p>
+</footer>
+
+<script src="./main.js"></script>
+</body>
+</html>
