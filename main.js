@@ -23,7 +23,7 @@
 
         // 流れ星（常に 0 or 1 個だけ）
         let meteor = null;
-        let nextMeteorAt = performance.now() + 6000 + Math.random() * 8000;
+        let nextMeteorAt = performance.now() + 2000 + Math.random() * 3000;
 
         function resize() {
             dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -90,7 +90,7 @@
                     meteor.life -= 0.012;
                     if (meteor.life <= 0 || meteor.y > height + 40) {
                         meteor = null;
-                        nextMeteorAt = now + 8000 + Math.random() * 10000;
+                        nextMeteorAt = now + 3000 + Math.random() * 4000;
                     } else {
                         const tail = 14; // 尾の長さ（フレーム換算）
                         const grad = ctx.createLinearGradient(
